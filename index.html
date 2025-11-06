@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Berita - Informasi Terkini</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-box input {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 25px;
+            width: 250px;
+            font-size: 0.9rem;
+        }
+
+        .search-box button {
+            padding: 0.6rem 1.5rem;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #ee5a52;
+        }
+
+        nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #2a5298;
+        }
+
+        .nav-links a.active {
+            color: #2a5298;
+            border-bottom: 2px solid #2a5298;
+        }
+
+        main {
+            padding: 2rem 0;
+        }
+
+        .headline {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .headline-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .headline-content {
+            padding: 2rem;
+        }
+
+        .headline-content h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+
+        .headline-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .category-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-content h3 {
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+            font-size: 1.2rem;
+        }
+
+        .news-content p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .article-view {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .article-view h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1e3c72;
+        }
+
+        .article-view .article-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+            color: #666;
+        }
+
+        .article-view .article-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .article-view .article-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .article-view .article-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 2rem;
+            padding: 0.8rem 1.5rem;
+            background: #2a5298;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .back-button:hover {
+            background: #1e3c72;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .search-box input {
+                width: 200px;
+            }
+
+            .headline-image, .article-view .article-image {
+                height: 250px;
+                font-size: 2rem;
+            }
+
+            .article-view {
+                padding: 1.5rem;
+            }
+
+            .article-view h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    📰 Portal Berita
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Cari berita...">
+                    <button onclick="searchNews()">Cari</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a class="active" onclick="filterCategory('all')">Semua</a></li>
+                <li><a onclick="filterCategory('politik')">Politik</a></li>
+                <li><a onclick="filterCategory('ekonomi')">Ekonomi</a></li>
+                <li><a onclick="filterCategory('teknologi')">Teknologi</a></li>
+                <li><a onclick="filterCategory('olahraga')">Olahraga</a></li>
+                <li><a onclick="filterCategory('hiburan')">Hiburan</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="homeView">
+            <section class="headline" onclick="showArticle(0)">
+                <div class="headline-image">📸</div>
+                <div class="headline-content">
+                    <span class="category-badge">POLITIK</span>
+                    <h1>Pemerintah Luncurkan Program Transformasi Digital Nasional 2025</h1>
+                    <div class="headline-meta">
+                        <span>📅 6 November 2025</span>
+                        <span>✍️ Admin Berita</span>
+                        <span>👁️ 1,234 views</span>
+                    </div>
+                    <p>Presiden mengumumkan program transformasi digital yang akan menjangkau seluruh pelosok negeri. Program ini diharapkan dapat meningkatkan kualitas layanan publik dan mendorong pertumbuhan ekonomi digital di Indonesia...</p>
+                </div>
+            </section>
+
+            <h2 style="margin-bottom: 1.5rem; color: #1e3c72;">Berita Terkini</h2>
+            <div class="news-grid" id="newsGrid"></div>
+        </div>
+
+        <div id="articleView" class="hidden"></div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Portal Berita. Semua hak dilindungi.</p>
+            <p>Website berita untuk informasi terkini dan terpercaya</p>
+        </div>
+    </footer>
+
+    <script>
+        const newsData = [
+            {
+                id: 0,
+                title: "Pemerintah Luncurkan Program Transformasi Digital Nasional 2025",
+                category: "politik",
+                excerpt: "Presiden mengumumkan program transformasi digital yang akan menjangkau seluruh pelosok negeri...",
+                content: "Presiden mengumumkan program transformasi digital yang akan menjangkau seluruh pelosok negeri. Program ini diharapkan dapat meningkatkan kualitas layanan publik dan mendorong pertumbuhan ekonomi digital di Indonesia.\n\nProgram ini mencakup pembangunan infrastruktur digital, pelatihan sumber daya manusia, dan pengembangan ekosistem startup lokal. Pemerintah mengalokasikan anggaran sebesar Rp 50 triliun untuk mendukung program ini.\n\nDiharapkan dalam 5 tahun ke depan, seluruh daerah di Indonesia dapat mengakses internet berkecepatan tinggi dan masyarakat dapat memanfaatkan teknologi digital untuk meningkatkan kesejahteraan.",
+                date: "6 November 2025",
+                author: "Admin Berita",
+                views: 1234,
+                icon: "📸"
+            },
+            {
+                id: 1,
+                title: "Rupiah Menguat Terhadap Dolar AS di Perdagangan Pagi Ini",
+                category: "ekonomi",
+                excerpt: "Nilai tukar rupiah terhadap dolar Amerika Serikat mengalami penguatan signifikan...",
+                content: "Nilai tukar rupiah terhadap dolar Amerika Serikat mengalami penguatan signifikan pada perdagangan pagi ini. Rupiah dibuka menguat 0,5% ke level Rp 15.200 per dolar AS.\n\nPenguatan ini didorong oleh sentimen positif investor terhadap ekonomi Indonesia dan kebijakan moneter Bank Indonesia yang dinilai efektif. Para analis memperkirakan tren penguatan ini akan berlanjut dalam jangka pendek.\n\nBank Indonesia menyatakan akan terus menjaga stabilitas nilai tukar rupiah sambil mendukung pemulihan ekonomi nasional.",
+                date: "6 November 2025",
+                author: "Tim Ekonomi",
+                views: 892,
+                icon: "💰"
+            },
+            {
+                id: 2,
+                title: "Startup Indonesia Raih Pendanaan 100 Juta Dolar dari Investor Global",
+                category: "teknologi",
+                excerpt: "Sebuah startup teknologi asal Indonesia berhasil mendapatkan pendanaan seri B...",
+                content: "Sebuah startup teknologi asal Indonesia berhasil mendapatkan pendanaan seri B sebesar 100 juta dolar AS dari konsorsium investor global. Pendanaan ini akan digunakan untuk ekspansi regional dan pengembangan produk.\n\nStartup yang bergerak di bidang financial technology ini telah melayani lebih dari 10 juta pengguna di Indonesia. Dengan pendanaan baru, mereka menargetkan ekspansi ke negara-negara Asia Tenggara lainnya.\n\nCEO perusahaan menyatakan bahwa pencapaian ini merupakan bukti kepercayaan investor terhadap potensi pasar Indonesia dan kualitas produk lokal.",
+                date: "6 November 2025",
+                author: "Redaksi Teknologi",
+                views: 1567,
+                icon: "💻"
+            },
+            {
+                id: 3,
+                title: "Timnas Indonesia Lolos ke Putaran Final Piala Asia 2026",
+                category: "olahraga",
+                excerpt: "Tim nasional sepak bola Indonesia berhasil meraih tiket ke putaran final...",
+                content: "Tim nasional sepak bola Indonesia berhasil meraih tiket ke putaran final Piala Asia 2026 setelah mengalahkan Thailand dengan skor 2-1 dalam pertandingan kualifikasi.\n\nKemenangan ini dicapai berkat gol-gol dari pemain muda berbakat yang terus menunjukkan performa impresif. Pelatih timnas menyatakan bangga dengan pencapaian tim dan optimis bisa bersaing di level Asia.\n\nSuporter Indonesia memenuhi stadion dan merayakan kemenangan bersejarah ini dengan meriah. Ini menjadi momentum penting bagi perkembangan sepak bola Indonesia.",
+                date: "5 November 2025",
+                author: "Reporter Olahraga",
+                views: 2341,
+                icon: "⚽"
+            },
+            {
+                id: 4,
+                title: "Film Indonesia Raih Penghargaan di Festival Film Internasional",
+                category: "hiburan",
+                excerpt: "Sebuah film drama Indonesia berhasil meraih penghargaan Best International Feature...",
+                content: "Sebuah film drama Indonesia berhasil meraih penghargaan Best International Feature di festival film bergengsi di Eropa. Film ini mengangkat tema budaya lokal dengan sinematografi yang memukau.\n\nSutradara film menyampaikan rasa syukur dan bangga dapat membawa nama Indonesia di kancah internasional. Film ini telah ditonton oleh jutaan penonton di berbagai negara.\n\nPencapaian ini menunjukkan bahwa industri perfilman Indonesia terus berkembang dan mampu bersaing di level global. Pemerintah memberikan apresiasi tinggi atas prestasi ini.",
+                date: "5 November 2025",
+                author: "Desk Hiburan",
+                views: 1098,
+                icon: "🎬"
+            },
+            {
+                id: 5,
+                title: "Proyek Kereta Cepat Jakarta-Surabaya Dimulai Tahun Depan",
+                category: "politik",
+                excerpt: "Pemerintah resmi mengumumkan bahwa proyek kereta cepat Jakarta-Surabaya...",
+                content: "Pemerintah resmi mengumumkan bahwa proyek kereta cepat Jakarta-Surabaya akan dimulai awal tahun depan. Proyek ambisius ini diharapkan dapat memangkas waktu tempuh menjadi hanya 3 jam.\n\nInvestasi untuk proyek ini mencapai ratusan triliun rupiah dan akan melibatkan kerjasama dengan beberapa negara. Pembangunan direncanakan akan selesai dalam 5 tahun.\n\nProyek ini diharapkan dapat meningkatkan konektivitas antar pulau dan mendorong pertumbuhan ekonomi di daerah yang dilalui jalur kereta cepat.",
+                date: "4 November 2025",
+                author: "Tim Politik",
+                views: 1876,
+                icon: "🚄"
+            }
+        ];
+
+        let currentCategory = 'all';
+
+        function renderNews() {
+            const grid = document.getElementById('newsGrid');
+            grid.innerHTML = '';
+            
+            const filteredNews = currentCategory === 'all' 
+                ? newsData.slice(1) 
+                : newsData.slice(1).filter(n => n.category === currentCategory);
+
+            filteredNews.forEach(news => {
+                const card = `
+                    <div class="news-card" onclick="showArticle(${news.id})">
+                        <div class="news-image">${news.icon}</div>
+                        <div class="news-content">
+                            <span class="category-badge">${news.category.toUpperCase()}</span>
+                            <h3>${news.title}</h3>
+                            <p>${news.excerpt}</p>
+                            <div class="news-meta">
+                                <span>📅 ${news.date}</span>
+                                <span>👁️ ${news.views}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderNews();
+        }
+
+        function showArticle(id) {
+            const article = newsData.find(n => n.id === id);
+            const articleView = document.getElementById('articleView');
+            const homeView = document.getElementById('homeView');
+            
+            articleView.innerHTML = `
+                <button class="back-button" onclick="showHome()">← Kembali</button>
+                <article class="article-view">
+                    <span class="category-badge">${article.category.toUpperCase()}</span>
+                    <h1>${article.title}</h1>
+                    <div class="article-meta">
+                        <span>📅 ${article.date}</span>
+                        <span>✍️ ${article.author}</span>
+                        <span>👁️ ${article.views} views</span>
+                    </div>
+                    <div class="article-image">${article.icon}</div>
+                    <div class="article-content">
+                        ${article.content.split('\n\n').map(p => `<p>${p}</p>`).join('')}
+                    </div>
+                </article>
+            `;
+            
+            homeView.classList.add('hidden');
+            articleView.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function showHome() {
+            document.getElementById('homeView').classList.remove('hidden');
+            document.getElementById('articleView').classList.add('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function searchNews() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            if (!query) {
+                renderNews();
+                return;
+            }
+
+            const grid = document.getElementById('newsGrid');
+            const filtered = newsData.filter(n => 
+                n.title.toLowerCase().includes(query) || 
+                n.excerpt.toLowerCase().includes(query)
+            );
+
+            grid.innerHTML = '';
+            filtered.forEach(news => {
+                const card = `
+                    <div class="news-card" onclick="showArticle(${news.id})">
+                        <div class="news-image">${news.icon}</div>
+                        <div class="news-content">
+                            <span class="category-badge">${news.category.toUpperCase()}</span>
+                            <h3>${news.title}</h3>
+                            <p>${news.excerpt}</p>
+                            <div class="news-meta">
+                                <span>📅 ${news.date}</span>
+                                <span>👁️ ${news.views}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchNews();
+            }
+        });
+
+        renderNews();
+    </script>
+</body>
+</html>
